@@ -48,15 +48,19 @@ export interface Pricing {
 export interface Contact {
   phone: string;
   website: string;
-  email: string;
+  email?: string;
+  reservation_url?: string;
 }
 
 export interface Ratings {
   overall: number;
-  cleanliness: number;
-  facilities: number;
+  cleanliness?: number;
+  facilities?: number;
   value: number;
   review_count: number;
+  food?: number;
+  service?: number;
+  atmosphere?: number;
 }
 
 export interface Images {

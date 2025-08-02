@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { FaSearch, FaMapMarkerAlt, FaThermometerHalf, FaSnowflake } from 'react-icons/fa';
 
 interface SearchFormProps {
   onSearch: (filters: any) => void;
@@ -28,7 +27,7 @@ const SearchForm: React.FC<SearchFormProps> = ({ onSearch }) => {
       <Form onSubmit={handleSubmit}>
         <InputGroup>
           <IconWrapper>
-            <FaMapMarkerAlt />
+            📍
           </IconWrapper>
           <Input
             type="text"
@@ -41,7 +40,7 @@ const SearchForm: React.FC<SearchFormProps> = ({ onSearch }) => {
         <FilterRow>
           <FilterGroup>
             <Label>
-              <FaThermometerHalf /> サウナ温度
+              🌡️ サウナ温度
             </Label>
             <Input
               type="number"
@@ -53,7 +52,7 @@ const SearchForm: React.FC<SearchFormProps> = ({ onSearch }) => {
 
           <FilterGroup>
             <Label>
-              <FaSnowflake /> 水風呂温度
+              ❄️ 水風呂温度
             </Label>
             <Input
               type="number"
@@ -75,7 +74,7 @@ const SearchForm: React.FC<SearchFormProps> = ({ onSearch }) => {
         </FilterRow>
 
         <SearchButton type="submit">
-          <FaSearch /> 検索
+          🔍 検索
         </SearchButton>
       </Form>
     </FormContainer>

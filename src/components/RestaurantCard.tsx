@@ -1,6 +1,5 @@
 import React from 'react';
 import styled from 'styled-components';
-import { FaStar, FaMapMarkerAlt, FaPhone, FaUtensils, FaWalking } from 'react-icons/fa';
 import { Restaurant } from '../types';
 
 interface RestaurantCardProps {
@@ -16,10 +15,10 @@ const RestaurantCard: React.FC<RestaurantCardProps> = ({ restaurant, onClick }) 
       <ImageContainer>
         <Image src={mainImage} alt={restaurant.name} />
         <RatingBadge>
-          <FaStar /> {restaurant.ratings.overall.toFixed(1)}
+          ⭐ {restaurant.ratings.overall.toFixed(1)}
         </RatingBadge>
         <DistanceBadge>
-          <FaWalking /> {Math.round(restaurant.distance_from_sauna)}m
+          🚶 {Math.round(restaurant.distance_from_sauna)}m
         </DistanceBadge>
       </ImageContainer>
       
@@ -30,11 +29,11 @@ const RestaurantCard: React.FC<RestaurantCardProps> = ({ restaurant, onClick }) 
         </Header>
         
         <CuisineType>
-          <FaUtensils /> {restaurant.cuisine_type}
+          🍽️ {restaurant.cuisine_type}
         </CuisineType>
         
         <Address>
-          <FaMapMarkerAlt /> {restaurant.address}
+          📍 {restaurant.address}
         </Address>
         
         <MenuHighlights>
@@ -54,7 +53,7 @@ const RestaurantCard: React.FC<RestaurantCardProps> = ({ restaurant, onClick }) 
         
         <Footer>
           <Contact>
-            <FaPhone /> {restaurant.contact.phone}
+            📞 {restaurant.contact.phone}
           </Contact>
           <ReviewCount>{restaurant.ratings.review_count}件のレビュー</ReviewCount>
         </Footer>

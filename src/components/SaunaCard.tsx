@@ -1,6 +1,5 @@
 import React from 'react';
 import styled from 'styled-components';
-import { FaThermometerHalf, FaSnowflake, FaStar, FaMapMarkerAlt, FaPhone } from 'react-icons/fa';
 import { Sauna } from '../types';
 
 interface SaunaCardProps {
@@ -18,7 +17,7 @@ const SaunaCard: React.FC<SaunaCardProps> = ({ sauna, onClick }) => {
       <ImageContainer>
         <Image src={mainImage} alt={sauna.name} />
         <RatingBadge>
-          <FaStar /> {sauna.ratings.overall.toFixed(1)}
+          ⭐ {sauna.ratings.overall.toFixed(1)}
         </RatingBadge>
       </ImageContainer>
       
@@ -29,20 +28,18 @@ const SaunaCard: React.FC<SaunaCardProps> = ({ sauna, onClick }) => {
         </Header>
         
         <Address>
-          <FaMapMarkerAlt /> {sauna.address}
+          📍 {sauna.address}
         </Address>
         
         <Features>
           {mainSaunaRoom && (
             <Feature>
-              <FaThermometerHalf />
-              サウナ {mainSaunaRoom.temperature}℃
+              🌡️ サウナ {mainSaunaRoom.temperature}℃
             </Feature>
           )}
           {mainColdBath && (
             <Feature>
-              <FaSnowflake />
-              水風呂 {mainColdBath.temperature}℃
+              ❄️ 水風呂 {mainColdBath.temperature}℃
             </Feature>
           )}
         </Features>
@@ -58,7 +55,7 @@ const SaunaCard: React.FC<SaunaCardProps> = ({ sauna, onClick }) => {
         
         <Footer>
           <Contact>
-            <FaPhone /> {sauna.contact.phone}
+            📞 {sauna.contact.phone}
           </Contact>
           <ReviewCount>{sauna.ratings.review_count}件のレビュー</ReviewCount>
         </Footer>
