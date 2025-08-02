@@ -1,0 +1,22 @@
+{
+  "name": "sauna-search-app",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.57.0",
+    "@types/react": "^19.1.9",
+    "@types/react-dom": "^19.1.7",
+    "@types/styled-components": "^5.1.34",
+    "anthropic": "^0.0.0",
+    "dotenv": "^17.2.1",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-icons": "^5.5.0",
+    "react-scripts": "^5.0.1",
+    "styled-components": "^6.1.19",
+    "typescript": "^4.9.5"
+  },
+  "scripts": {
+    "dev": "node -e \"console.log('サウナ検索アプリが作成されました！')\""
+  }
+}
