@@ -37,6 +37,54 @@ const SearchForm: React.FC<SearchFormProps> = ({ onSearch }) => {
           />
         </InputGroup>
 
+        <QuickFilterSection>
+          <QuickFilterTitle>🎯 クイックフィルター</QuickFilterTitle>
+          <QuickFilterButtons>
+            <QuickFilterButton
+              type="button"
+              onClick={() => {
+                setLocation('東京都');
+                onSearch({
+                  location: '東京都',
+                  sauna_temp: saunaTemp ? parseInt(saunaTemp) : null,
+                  cold_bath_temp: coldBathTemp ? parseInt(coldBathTemp) : null,
+                  max_price: maxPrice ? parseInt(maxPrice) : null,
+                });
+              }}
+            >
+              🗼 東京都のサウナ
+            </QuickFilterButton>
+            <QuickFilterButton
+              type="button"
+              onClick={() => {
+                onSearch({
+                  location,
+                  sauna_temp: 90,
+                  cold_bath_temp: null,
+                  max_price: maxPrice ? parseInt(maxPrice) : null,
+                });
+                setSaunaTemp('90');
+              }}
+            >
+              🔥 高温サウナ (90℃以上)
+            </QuickFilterButton>
+            <QuickFilterButton
+              type="button"
+              onClick={() => {
+                onSearch({
+                  location,
+                  sauna_temp: saunaTemp ? parseInt(saunaTemp) : null,
+                  cold_bath_temp: 15,
+                  max_price: maxPrice ? parseInt(maxPrice) : null,
+                });
+                setColdBathTemp('15');
+              }}
+            >
+              ❄️ 極冷水風呂 (15℃以下)
+            </QuickFilterButton>
+          </QuickFilterButtons>
+        </QuickFilterSection>
+
         <FilterRow>
           <FilterGroup>
             <Label>
@@ -175,6 +223,54 @@ const SearchButton = styled.button`
 
   &:active {
     transform: translateY(1px);
+  }
+`;
+
+const QuickFilterSection = styled.div`
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid #e9ecef;
+`;
+
+const QuickFilterTitle = styled.h3`
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  color: #495057;
+  font-weight: 600;
+`;
+
+const QuickFilterButtons = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+`;
+
+const QuickFilterButton = styled.button`
+  background: #fff;
+  color: #495057;
+  border: 2px solid #dee2e6;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+
+  &:hover {
+    background: #e9ecef;
+    border-color: #adb5bd;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
   }
 `;
 

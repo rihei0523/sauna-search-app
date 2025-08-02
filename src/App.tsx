@@ -3,13 +3,17 @@ import styled from 'styled-components';
 import SearchForm from './components/SearchForm';
 import SaunaCard from './components/SaunaCard';
 import RestaurantCard from './components/RestaurantCard';
+import { TodoApp } from './components/TodoApp';
+import { TokyoSaunaInfo } from './components/TokyoSaunaInfo';
 import { mockSaunas, mockRestaurants } from './services/mockData';
 import { Sauna, Restaurant } from './types';
 
 const App: React.FC = () => {
+  const [activeTab, setActiveTab] = useState<'sauna' | 'todo'>('sauna');
   const [filteredSaunas, setFilteredSaunas] = useState<Sauna[]>(mockSaunas);
   const [selectedSauna, setSelectedSauna] = useState<Sauna | null>(null);
   const [nearbyRestaurants, setNearbyRestaurants] = useState<Restaurant[]>([]);
+  const [showTokyoInfo, setShowTokyoInfo] = useState<boolean>(false);
 
   const handleSearch = (filters: any) => {
     let filtered = mockSaunas;
@@ -19,6 +23,11 @@ const App: React.FC = () => {
         sauna.name.toLowerCase().includes(filters.location.toLowerCase()) ||
         sauna.address.toLowerCase().includes(filters.location.toLowerCase())
       );
+      
+      // 東京都の検索時に情報表示を有効化
+      setShowTokyoInfo(filters.location.includes('東京') || filters.location.includes('Tokyo'));
+    } else {
+      setShowTokyoInfo(false);
     }
 
     if (filters.sauna_temp) {
@@ -68,43 +77,74 @@ const App: React.FC = () => {
   return (
     <AppContainer>
       <Header>
-        <Title>🧖‍♂️ サウナ検索アプリ</Title>
-        <Subtitle>水風呂の温度やサウナ室の温度で検索して、近くの美味しいお店も見つけよう</Subtitle>
+        <Title>
+          {activeTab === 'sauna' ? '🧖‍♂️ サウナ検索アプリ' : '📝 TODOアプリ'}
+        </Title>
+        <Subtitle>
+          {activeTab === 'sauna' 
+            ? '水風呂の温度やサウナ室の温度で検索して、近くの美味しいお店も見つけよう'
+            : 'タスクを管理して効率的に作業を進めよう'
+          }
+        </Subtitle>
       </Header>
 
-      <SearchForm onSearch={handleSearch} />
+      <TabContainer>
+        <TabButton 
+          active={activeTab === 'sauna'} 
+          onClick={() => setActiveTab('sauna')}
+        >
+          🧖‍♂️ サウナ検索
+        </TabButton>
+        <TabButton 
+          active={activeTab === 'todo'} 
+          onClick={() => setActiveTab('todo')}
+        >
+          📝 TODO
+        </TabButton>
+      </TabContainer>
 
       <MainContent>
-        <SaunaSection>
-          <SectionTitle>
-            サウナ施設 ({filteredSaunas.length}件)
-          </SectionTitle>
-          <SaunaGrid>
-            {filteredSaunas.map(sauna => (
-              <SaunaCard
-                key={sauna.id}
-                sauna={sauna}
-                onClick={() => handleSaunaClick(sauna)}
-              />
-            ))}
-          </SaunaGrid>
-        </SaunaSection>
+        {activeTab === 'sauna' ? (
+          <>
+            <SearchForm onSearch={handleSearch} />
+            
+            <TokyoSaunaInfo isVisible={showTokyoInfo} />
+            
+            <SaunaSection>
+              <SectionTitle>
+                サウナ施設 ({filteredSaunas.length}件)
+                {showTokyoInfo && <TokyoBadge>🗼 東京都</TokyoBadge>}
+              </SectionTitle>
+              <SaunaGrid>
+                {filteredSaunas.map(sauna => (
+                  <SaunaCard
+                    key={sauna.id}
+                    sauna={sauna}
+                    onClick={() => handleSaunaClick(sauna)}
+                  />
+                ))}
+              </SaunaGrid>
+            </SaunaSection>
 
-        {selectedSauna && nearbyRestaurants.length > 0 && (
-          <RestaurantSection>
-            <SectionTitle>
-              🍴 {selectedSauna.name} 周辺のおすすめグルメ ({nearbyRestaurants.length}件)
-            </SectionTitle>
-            <RestaurantGrid>
-              {nearbyRestaurants.map(restaurant => (
-                <RestaurantCard
-                  key={restaurant.id}
-                  restaurant={restaurant}
-                  onClick={() => handleRestaurantClick(restaurant)}
-                />
-              ))}
-            </RestaurantGrid>
-          </RestaurantSection>
+            {selectedSauna && nearbyRestaurants.length > 0 && (
+              <RestaurantSection>
+                <SectionTitle>
+                  🍴 {selectedSauna.name} 周辺のおすすめグルメ ({nearbyRestaurants.length}件)
+                </SectionTitle>
+                <RestaurantGrid>
+                  {nearbyRestaurants.map(restaurant => (
+                    <RestaurantCard
+                      key={restaurant.id}
+                      restaurant={restaurant}
+                      onClick={() => handleRestaurantClick(restaurant)}
+                    />
+                  ))}
+                </RestaurantGrid>
+              </RestaurantSection>
+            )}
+          </>
+        ) : (
+          <TodoApp />
         )}
       </MainContent>
     </AppContainer>
@@ -166,6 +206,44 @@ const RestaurantGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 20px;
+`;
+
+const TabContainer = styled.div`
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 32px;
+`;
+
+const TabButton = styled.button<{ active: boolean }>`
+  padding: 12px 24px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: ${props => props.active ? 'white' : 'rgba(255, 255, 255, 0.2)'};
+  color: ${props => props.active ? '#667eea' : 'white'};
+  box-shadow: ${props => props.active ? '0 4px 15px rgba(0, 0, 0, 0.2)' : 'none'};
+  transform: ${props => props.active ? 'translateY(-2px)' : 'none'};
+
+  &:hover {
+    background: ${props => props.active ? 'white' : 'rgba(255, 255, 255, 0.3)'};
+    transform: translateY(-2px);
+  }
+`;
+
+const TokyoBadge = styled.span`
+  background: linear-gradient(45deg, #ff6b6b, #feca57);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-left: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 `;
 
 export default App;
