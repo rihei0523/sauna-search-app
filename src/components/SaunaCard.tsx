@@ -10,21 +10,16 @@ interface SaunaCardProps {
 const SaunaCard: React.FC<SaunaCardProps> = ({ sauna, onClick }) => {
   const mainSaunaRoom = sauna.facilities.sauna_rooms[0];
   const mainColdBath = sauna.facilities.cold_baths[0];
-  const mainImage = sauna.images.exterior[0] || sauna.images.interior[0] || '/placeholder-sauna.jpg';
 
   return (
     <Card onClick={onClick}>
-      <ImageContainer>
-        <Image src={mainImage} alt={sauna.name} />
-        <RatingBadge>
-          ⭐ {sauna.ratings.overall.toFixed(1)}
-        </RatingBadge>
-      </ImageContainer>
-      
       <Content>
         <Header>
           <Name>{sauna.name}</Name>
-          <Price>¥{sauna.pricing.adult.toLocaleString()}</Price>
+          <HeaderRight>
+            <Rating>⭐ {sauna.ratings.overall.toFixed(1)}</Rating>
+            <Price>¥{sauna.pricing.adult.toLocaleString()}</Price>
+          </HeaderRight>
         </Header>
         
         <Address>
@@ -78,33 +73,6 @@ const Card = styled.div`
   }
 `;
 
-const ImageContainer = styled.div`
-  position: relative;
-  height: 200px;
-  overflow: hidden;
-`;
-
-const Image = styled.img`
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-`;
-
-const RatingBadge = styled.div`
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background: rgba(255, 255, 255, 0.9);
-  color: #ff6b35;
-  padding: 6px 10px;
-  border-radius: 20px;
-  font-size: 14px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-`;
-
 const Content = styled.div`
   padding: 20px;
 `;
@@ -116,16 +84,29 @@ const Header = styled.div`
   margin-bottom: 8px;
 `;
 
+const HeaderRight = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+`;
+
+const Rating = styled.div`
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+`;
+
 const Name = styled.h3`
   margin: 0;
-  font-size: 20px;
-  color: #333;
-  font-weight: 700;
+  font-size: 18px;
+  color: #1e40af;
+  font-weight: 600;
 `;
 
 const Price = styled.div`
-  color: #4a90e2;
-  font-size: 18px;
+  color: #2563eb;
+  font-size: 16px;
   font-weight: 600;
 `;
 
@@ -161,16 +142,16 @@ const Amenities = styled.div`
 `;
 
 const Amenity = styled.span`
-  background: #f0f4f8;
-  color: #4a90e2;
+  background: #dbeafe;
+  color: #2563eb;
   padding: 4px 8px;
   border-radius: 12px;
   font-size: 12px;
 `;
 
 const MoreAmenities = styled.span`
-  background: #e1e5e9;
-  color: #666;
+  background: #f1f5f9;
+  color: #64748b;
   padding: 4px 8px;
   border-radius: 12px;
   font-size: 12px;
@@ -181,7 +162,7 @@ const Footer = styled.div`
   justify-content: space-between;
   align-items: center;
   padding-top: 16px;
-  border-top: 1px solid #e1e5e9;
+  border-top: 1px solid #e2e8f0;
 `;
 
 const Contact = styled.div`

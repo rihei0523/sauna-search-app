@@ -139,9 +139,10 @@ const FormContainer = styled.div`
 
 const Title = styled.h2`
   margin: 0 0 20px 0;
-  color: #333;
-  font-size: 24px;
+  color: #1e40af;
+  font-size: 20px;
   text-align: center;
+  font-weight: 600;
 `;
 
 const Form = styled.form`
@@ -173,7 +174,7 @@ const Input = styled.input`
 
   &:focus {
     outline: none;
-    border-color: #4a90e2;
+    border-color: #2563eb;
   }
 
   &::placeholder {
@@ -203,10 +204,10 @@ const Label = styled.label`
 `;
 
 const SearchButton = styled.button`
-  background: linear-gradient(45deg, #4a90e2, #357abd);
+  background: #2563eb;
   color: white;
   border: none;
-  padding: 16px 24px;
+  padding: 14px 24px;
   border-radius: 8px;
   font-size: 16px;
   font-weight: 600;
@@ -215,28 +216,24 @@ const SearchButton = styled.button`
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: background 0.2s;
+  transition: all 0.2s;
 
   &:hover {
-    background: linear-gradient(45deg, #357abd, #2a5d8a);
-  }
-
-  &:active {
-    transform: translateY(1px);
+    background: #1d4ed8;
   }
 `;
 
 const QuickFilterSection = styled.div`
-  background: #f8f9fa;
+  background: #f8fafc;
   border-radius: 8px;
   padding: 16px;
-  border: 1px solid #e9ecef;
+  border: 1px solid #e2e8f0;
 `;
 
 const QuickFilterTitle = styled.h3`
   margin: 0 0 12px 0;
   font-size: 16px;
-  color: #495057;
+  color: #374151;
   font-weight: 600;
 `;
 
@@ -248,10 +245,10 @@ const QuickFilterButtons = styled.div`
 
 const QuickFilterButton = styled.button`
   background: #fff;
-  color: #495057;
-  border: 2px solid #dee2e6;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
   padding: 8px 16px;
-  border-radius: 20px;
+  border-radius: 16px;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -259,18 +256,14 @@ const QuickFilterButton = styled.button`
   white-space: nowrap;
 
   &:hover {
-    background: #e9ecef;
-    border-color: #adb5bd;
-    transform: translateY(-1px);
-  }
-
-  &:active {
-    transform: translateY(0);
+    background: #f1f5f9;
+    border-color: #2563eb;
+    color: #2563eb;
   }
 
   &:focus {
     outline: none;
-    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
   }
 `;
 

@@ -137,12 +137,13 @@ export const TokyoSaunaInfo: React.FC<TokyoSaunaInfoProps> = ({ isVisible }) => 
 };
 
 const InfoContainer = styled.div`
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 16px;
-  padding: 32px;
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
   margin: 24px 0;
-  color: white;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  color: #374151;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
 `;
 
 const Header = styled.div`
@@ -151,15 +152,16 @@ const Header = styled.div`
 `;
 
 const Title = styled.h2`
-  font-size: 32px;
+  font-size: 24px;
   margin: 0 0 8px 0;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  color: #1e40af;
+  font-weight: 600;
 `;
 
 const Subtitle = styled.p`
-  font-size: 18px;
+  font-size: 14px;
   margin: 0;
-  opacity: 0.9;
+  color: #64748b;
 `;
 
 const StatsGrid = styled.div`
@@ -170,23 +172,23 @@ const StatsGrid = styled.div`
 `;
 
 const StatCard = styled.div`
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border-radius: 12px;
-  padding: 20px;
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 16px;
   text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid #e2e8f0;
 `;
 
 const StatNumber = styled.div`
-  font-size: 28px;
-  font-weight: bold;
-  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #2563eb;
 `;
 
 const StatLabel = styled.div`
-  font-size: 14px;
-  opacity: 0.8;
+  font-size: 12px;
+  color: #64748b;
 `;
 
 const Section = styled.div`
@@ -194,9 +196,10 @@ const Section = styled.div`
 `;
 
 const SectionTitle = styled.h3`
-  font-size: 24px;
+  font-size: 18px;
   margin: 0 0 16px 0;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  color: #1e40af;
+  font-weight: 600;
 `;
 
 const TopSaunasList = styled.div`
@@ -208,24 +211,24 @@ const TopSaunasList = styled.div`
 const TopSaunaItem = styled.div`
   display: flex;
   align-items: center;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border-radius: 12px;
+  background: #f8fafc;
+  border-radius: 8px;
   padding: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid #e2e8f0;
 `;
 
 const Rank = styled.div`
-  background: rgba(255, 255, 255, 0.2);
-  width: 40px;
-  height: 40px;
+  background: #2563eb;
+  color: white;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: bold;
-  font-size: 18px;
-  margin-right: 16px;
+  font-weight: 600;
+  font-size: 14px;
+  margin-right: 12px;
 `;
 
 const SaunaInfo = styled.div`
@@ -233,23 +236,26 @@ const SaunaInfo = styled.div`
 `;
 
 const SaunaName = styled.div`
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 600;
   margin-bottom: 4px;
+  color: #1e40af;
 `;
 
 const SaunaDetails = styled.div`
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 14px;
-  opacity: 0.9;
+  gap: 8px;
+  font-size: 12px;
+  color: #64748b;
 `;
 
 const Rating = styled.span`
-  background: rgba(255, 255, 255, 0.2);
-  padding: 4px 8px;
-  border-radius: 6px;
+  background: #dbeafe;
+  color: #2563eb;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
 `;
 
 const AreaGrid = styled.div`
@@ -259,27 +265,28 @@ const AreaGrid = styled.div`
 `;
 
 const AreaCard = styled.div`
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border-radius: 12px;
-  padding: 16px;
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 12px;
   text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid #e2e8f0;
 `;
 
 const AreaIcon = styled.div`
-  font-size: 24px;
-  margin-bottom: 8px;
-`;
-
-const AreaName = styled.div`
-  font-weight: 600;
+  font-size: 20px;
   margin-bottom: 4px;
 `;
 
-const AreaCount = styled.div`
+const AreaName = styled.div`
+  font-weight: 500;
+  margin-bottom: 2px;
   font-size: 12px;
-  opacity: 0.8;
+  color: #374151;
+`;
+
+const AreaCount = styled.div`
+  font-size: 10px;
+  color: #64748b;
 `;
 
 const FeatureList = styled.div`
@@ -291,21 +298,21 @@ const FeatureList = styled.div`
 const FeatureItem = styled.div`
   display: flex;
   align-items: center;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border-radius: 12px;
-  padding: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
 `;
 
 const FeatureIcon = styled.div`
-  font-size: 20px;
-  margin-right: 12px;
+  font-size: 16px;
+  margin-right: 8px;
 `;
 
 const FeatureText = styled.div`
   flex: 1;
-  font-size: 16px;
+  font-size: 13px;
+  color: #374151;
 `;
 
 const PriceRangeSection = styled.div`
@@ -319,29 +326,29 @@ const PriceRangeGrid = styled.div`
 `;
 
 const PriceRangeCard = styled.div`
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border-radius: 12px;
-  padding: 20px;
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 16px;
   text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid #e2e8f0;
 `;
 
 const PriceRange = styled.div`
-  font-size: 24px;
-  font-weight: bold;
-  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #2563eb;
 `;
 
 const PriceLabel = styled.div`
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 12px;
-  opacity: 0.9;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #1e40af;
 `;
 
 const PriceExamples = styled.div`
-  font-size: 14px;
-  opacity: 0.8;
+  font-size: 12px;
+  color: #64748b;
   line-height: 1.4;
 `;
